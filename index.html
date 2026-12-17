@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04aa6d">
+<title>Insurance Domain Learning Roadmap (USA)</title>
+<style>
+:root {
+  --green:#04aa6d;
+  --green-dark:#059862;
+  --green-pale:#dff3ea;
+  --ink:#282a35;
+  --muted:#6b7280;
+  --line:#d9dee5;
+  --sidebar:#f1f1f1;
+  --page:#fff;
+  --yellow:#fff2cc;
+  --blue:#2196f3;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:var(--page); font-size:15px; line-height:1.55; }
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; }
+a { color:inherit; }
+.topbar { position:sticky; top:0; z-index:20; display:flex; height:56px; align-items:center; justify-content:space-between; padding:0 20px; color:#fff; background:var(--green); box-shadow:0 2px 5px #0002; }
+.brand { display:flex; align-items:center; gap:9px; font-size:18px; font-weight:700; white-space:nowrap; }
+.brand-icon { display:grid; width:30px; height:30px; place-items:center; border-radius:50%; color:var(--green); background:#fff; font-weight:900; }
+.toplinks { display:flex; height:100%; align-items:center; gap:2px; overflow-x:auto; }
+.toplinks button { height:100%; padding:0 13px; border:0; color:#fff; background:transparent; font-weight:600; white-space:nowrap; }
+.toplinks button:hover,.toplinks button.active { color:#222; background:#fff; }
+.layout { display:grid; grid-template-columns:255px minmax(0,1fr); min-height:calc(100vh - 56px); }
+.sidebar { position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; padding:16px 0 28px; background:var(--sidebar); }
+.side-title { margin:9px 16px 6px; font-size:20px; font-weight:700; }
+.side-search { display:block; width:calc(100% - 24px); margin:10px 12px 14px; padding:9px 11px; border:1px solid #bbb; border-radius:4px; background:#fff; }
+.side-link { display:block; width:100%; padding:7px 16px; border:0; color:#222; background:transparent; text-align:left; text-decoration:none; font-size:14px; cursor:pointer; }
+.side-link:hover { background:#ddd; }
+.side-link.active { color:#fff; background:var(--green); }
+.side-group { margin:12px 0 2px; padding:7px 16px 3px; color:#555; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.week-side { padding-left:25px; font-size:13px; }
+.sidebar-note { margin:18px 12px 0; padding:11px; border-left:4px solid var(--green); background:#fff; color:#555; font-size:12px; }
+.main { min-width:0; padding:30px clamp(20px,4vw,58px) 50px; }
+.content { max-width:1100px; margin:0 auto; }
+.breadcrumb { margin:0 0 9px; color:#777; font-size:13px; }
+h1 { margin:0 0 12px; font-size:clamp(30px,4vw,42px); line-height:1.17; font-weight:600; }
+h2 { margin:35px 0 12px; font-size:27px; font-weight:600; }
+h3 { margin:25px 0 10px; font-size:21px; font-weight:600; }
+h4 { margin:18px 0 7px; font-size:17px; }
+p { margin:10px 0 14px; }
+.intro { margin:0 0 21px; color:#555; font-size:17px; }
+.rule { height:1px; margin:19px 0 25px; border:0; background:#e5e7eb; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 24px; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:9px 17px; border:0; border-radius:4px; color:#fff; background:var(--green); text-decoration:none; font-weight:650; }
+.btn:hover { background:var(--green-dark); }
+.btn.gray { background:#555; }
+.btn.gray:hover { background:#333; }
+.callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--green); background:#e7f3ef; }
+.callout.yellow { border-color:#e7bd37; background:#fff8df; }
+.callout.blue { border-color:var(--blue); background:#e7f3fe; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.card { padding:17px; border:1px solid var(--line); border-radius:5px; background:#fff; box-shadow:0 2px 5px #0000000a; }
+.card h3,.card h4 { margin-top:0; }
+.month-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.month-card { padding:15px; border-top:4px solid var(--green); background:#f7f7f7; }
+.month-card h3 { margin:0 0 6px; font-size:17px; }
+.month-card p { margin:5px 0; color:#555; font-size:13px; }
+.table-wrap { width:100%; overflow-x:auto; margin:15px 0 24px; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th,td { padding:10px 12px; border:1px solid #ddd; vertical-align:top; }
+th { color:#fff; background:#555; font-weight:650; }
+tbody tr:nth-child(even) { background:#f3f3f3; }
+tbody tr:hover { background:#e7f3ef; }
+.compact td,.compact th { padding:8px 10px; }
+.week-card { margin:15px 0; border:1px solid #d6d6d6; border-radius:4px; overflow:hidden; }
+.week-card summary { display:flex; align-items:center; gap:12px; padding:14px 16px; cursor:pointer; background:#f1f1f1; }
+.week-card summary:hover { background:#e6e6e6; }
+.week-badge { flex:0 0 auto; padding:4px 8px; border-radius:3px; color:white; background:var(--green); font-size:12px; font-weight:700; }
+.week-summary-title { flex:1; font-weight:700; }
+.week-summary-hours { color:#666; font-size:13px; }
+.week-body { padding:16px; }
+.lesson-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.lesson-field { padding:12px; background:#f8f8f8; }
+.lesson-field.full { grid-column:1/-1; }
+.lesson-field h4 { margin:0 0 5px; color:#555; font-size:13px; }
+.lesson-field p { margin:0; }
+.lesson-field .cell-list { margin:0; padding-left:19px; }
+.edit-row { display:grid; grid-template-columns:145px 155px 155px minmax(170px,1fr); gap:9px; margin-top:14px; padding:12px; background:#fff9e6; border:1px solid #f1dc99; }
+.edit-row label { display:grid; gap:4px; color:#555; font-size:12px; font-weight:650; }
+.edit-row input,.edit-row select { width:100%; min-height:36px; padding:6px 8px; border:1px solid #d0c58f; border-radius:3px; background:#fff; }
+.edit-row input[type="date"] { min-width:0; }
+.toolbar { display:flex; flex-wrap:wrap; gap:9px; margin:15px 0; }
+.toolbar input,.toolbar select { min-height:40px; padding:8px 10px; border:1px solid #aaa; border-radius:3px; }
+.toolbar input { flex:1 1 240px; }
+.tracker-num { color:var(--green-dark); font-size:22px; font-weight:700; }
+.progress-track { height:12px; margin:8px 0 18px; background:#ddd; }
+.progress-fill { width:0; height:100%; background:var(--green); transition:width .25s ease; }
+.check { min-width:18px; min-height:18px; accent-color:var(--green); }
+.worked { white-space:nowrap; }
+.glossary-term { font-weight:700; white-space:nowrap; }
+.resource-link { color:#0066aa; text-decoration:underline; }
+.pager { display:flex; justify-content:space-between; gap:12px; margin-top:35px; padding-top:16px; border-top:1px solid #ddd; }
+.pager .btn { min-width:115px; }
+.pager-spacer { flex:1; }
+.mobile-menu { display:none; }
+.footer { max-width:1100px; margin:20px auto 0; padding-top:17px; border-top:1px solid #ddd; color:#777; font-size:12px; }
+.empty { padding:20px; color:#666; text-align:center; }
+[hidden] { display:none!important; }
+@media(max-width:850px) {
+  .layout { grid-template-columns:215px minmax(0,1fr); }
+  .main { padding:25px 22px 40px; }
+  .month-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:650px) {
+  .topbar { height:auto; min-height:54px; flex-wrap:wrap; padding:8px 12px; }
+  .brand { font-size:16px; }
+  .toplinks { width:100%; height:38px; }
+  .toplinks button { padding:0 10px; font-size:13px; }
+  .layout { display:block; }
+  .sidebar { position:fixed; z-index:30; top:0; bottom:0; left:0; width:min(285px,85vw); height:100vh; box-shadow:3px 0 15px #0003; transform:translateX(-110%); transition:transform .2s ease; }
+  body.menu-open .sidebar { transform:translateX(0); }
+  .mobile-menu { display:inline-flex; align-items:center; justify-content:center; width:37px; height:35px; border:1px solid #ffffff88; border-radius:3px; color:white; background:transparent; font-size:20px; }
+  .main { padding:23px 15px 35px; }
+  .grid,.lesson-grid,.month-grid { grid-template-columns:1fr; }
+  .lesson-field.full { grid-column:auto; }
+  .edit-row { grid-template-columns:1fr 1fr; }
+  .week-summary { align-items:flex-start; flex-wrap:wrap; }
+  .week-summary-hours { margin-left:auto; }
+  .pager .btn { min-width:95px; padding:8px 11px; }
+}
+@media print {
+  .topbar,.sidebar,.actions,.toolbar,.edit-row,.pager { display:none!important; }
+  .layout { display:block; }
+  .main { padding:0; }
+  .week-card:not([open]) .week-body { display:block!important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="mobile-menu" id="menuToggle" aria-label="Open course menu">☰</button>
+  <div class="brand"><span class="brand-icon">I</span><span>INSURANCE LEARNING</span></div>
+  <nav class="toplinks" aria-label="Workbook sections">
+    <button data-page="overview" class="active">Home</button>
+    <button data-page="roadmap">Roadmap</button>
+    <button data-page="progress">Progress</button>
+    <button data-page="roles">Roles</button>
+    <button data-page="regulators">Regulators</button>
+    <button data-page="scenarios">Scenarios</button>
+    <button data-page="glossary">Glossary</button>
+    <button data-page="resources">Resources</button>
+  </nav>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <h2 class="side-title">Course contents</h2>
+    <input id="navSearch" class="side-search" type="search" placeholder="Search lessons..." aria-label="Search course contents">
+    <div id="sideLinks"></div>
+    <div class="sidebar-note">Learning plan: 26 weeks · about 6–8 hours per week · 174 planned hours.</div>
+  </aside>
+  <main class="main">
+    <article class="content" id="content" aria-live="polite"></article>
+    <footer class="footer">Insurance Domain Learning Roadmap (USA) · Learning progress and scenario checkmarks are saved in this browser.</footer>
+  </main>
+</div>
+<script>
+const months = [
+  {name:"Insurance Fundamentals",outcome:"Understand what insurance is, core principles, types of insurance and who the industry players are.",weeks:4,hours:25},
+  {name:"Lines of Business Deep Dive",outcome:"Explain the main US Personal, Commercial, Life/Annuity and Health products and their coverages.",weeks:4,hours:27},
+  {name:"Insurance Operations & Value Chain",outcome:"Follow a policy end-to-end: product, rating, underwriting, policy admin, billing and claims.",weeks:4,hours:27},
+  {name:"US Regulation & Compliance",outcome:"Know who regulates US insurance, how state-based regulation works and the key compliance laws.",weeks:4,hours:27},
+  {name:"Insurance Technology & Data Standards",outcome:"Recognise core platforms, ACORD/ISO data standards, integrations and emerging InsurTech that shape IT projects.",weeks:4,hours:25},
+  {name:"Insurance IT Projects - Applied",outcome:"Apply domain knowledge across the delivery lifecycle: requirements, architecture & build, data migration, release, support and a capstone project.",weeks:6,hours:43}
+];
+const weeks = [
+{month:0,topic:"Introduction to Insurance & Risk",concepts:"Risk, peril, hazard; risk management techniques (avoid, reduce, retain, transfer); risk pooling; Law of Large Numbers; insurable vs uninsurable risk",objectives:"Explain why insurance exists and how an insurer makes money (premium, investment income, combined ratio)",relevance:"Builds the business vocabulary used in every requirement, user story and client conversation",activity:"Read intro chapters; make a mind map of risk concepts; write 10 real-life examples of risk transfer",resources:"Insurance Information Institute (iii.org) - 'Insurance Basics'; The Institutes INS 21 / AINS intro material",deliverable:"Mind map + 1-page summary",hours:6,status:"Not Started",roles:"All roles"},
+{month:0,topic:"Principles of Insurance",concepts:"Insurable interest, indemnity, utmost good faith (uberrima fides), subrogation, contribution, proximate cause; actual cash value vs replacement cost",objectives:"Describe each legal principle and identify it in a claim example",relevance:"Principles become system rules (subrogation recovery, ACV vs RCV settlement logic) that must be designed and built correctly",activity:"Case study: analyse 3 sample claims and identify which principles apply",resources:"iii.org; IRMI.com glossary; Investopedia insurance section",deliverable:"Quiz (20 questions) - target 80%",hours:6,status:"Not Started",roles:"All roles"},
+{month:0,topic:"Types of Insurance & Industry Players",concepts:"P&C vs Life & Annuities vs Health; Personal vs Commercial lines; Admitted vs Non-admitted (E&S/surplus lines); Reinsurance (treaty, facultative); Stock / Mutual / Reciprocal insurers; Lloyd's",objectives:"Classify any insurance product into its segment and describe who sells, carries and services it",relevance:"Each segment means different platforms, regulators, data and client stakeholders on a project",activity:"Build a table of top 10 US carriers by line (from NAIC market share reports)",resources:"NAIC Market Share Reports; AM Best overview; iii.org Facts + Statistics",deliverable:"Industry landscape table",hours:6,status:"Not Started",roles:"All roles"},
+{month:0,topic:"Distribution & Insurance Contract Anatomy",concepts:"Captive vs independent agents, brokers, MGAs, TPAs, direct-to-consumer, aggregators; Policy structure: Declarations, Insuring Agreement, Definitions, Conditions, Exclusions, Endorsements; Premium, Limit, Deductible, Coinsurance, Sub-limits",objectives:"Read and annotate a real specimen policy (e.g., ISO Personal Auto Policy PP 00 01)",relevance:"Policy forms and dec pages drive document generation, forms-inclusion rules and product configuration",activity:"Annotate a specimen policy; month-1 recap session with a mentor / domain lead",resources:"Sample policies on state DOI sites; ISO/Verisk specimen forms (public samples)",deliverable:"MONTH 1 ASSESSMENT - 30-question test + annotated policy",hours:7,status:"Not Started",roles:"All roles"},
+{month:1,topic:"Personal Auto Insurance",concepts:"Liability (BI/PD, split vs CSL limits e.g. 25/50/25), Med Pay, PIP, UM/UIM, Collision, Comprehensive (OTC), Rental, Towing; No-fault vs Tort states; State minimum limits; Rating factors (driver, vehicle, territory, history); SR-22",objectives:"Explain an auto quote and how each coverage responds to a loss",relevance:"Auto is the most common LOB on IT projects - state variations multiply product configuration, rating tables and requirements",activity:"Get 2 online auto quotes (no purchase) and compare coverages; map state minimum limits for 5 states",resources:"iii.org Auto guide; state DOI consumer guides; ISO PAP form",deliverable:"Coverage comparison sheet",hours:7,status:"Not Started",roles:"All roles; BA & product configuration deepest"},
+{month:1,topic:"Homeowners & Personal Property",concepts:"HO forms: HO-2, HO-3 (most common), HO-4 renters, HO-5, HO-6 condo, HO-8; Dwelling Fire DP-1/2/3; Coverages A-F; Named vs Open perils; Flood (NFIP / FEMA) and Earthquake exclusions; Personal Umbrella; Inland marine / scheduled property",objectives:"Differentiate HO forms and identify coverage gaps",relevance:"Property rating, inspections, CAT zones and protection class drive third-party data integrations and rating design",activity:"Coverage A-F matrix exercise; review an HO-3 specimen form",resources:"iii.org Homeowners guide; FEMA NFIP (floodsmart.gov)",deliverable:"HO form comparison matrix",hours:6,status:"Not Started",roles:"All roles; BA & product configuration deepest"},
+{month:1,topic:"Commercial Lines",concepts:"Commercial General Liability (CGL - occurrence vs claims-made), BOP, Commercial Property, Commercial Auto, Workers' Compensation (state funds, NCCI, experience mod), Professional Liability / E&O / D&O, Cyber, Commercial Umbrella / Excess; Premium audit",objectives:"Describe commercial products for a small business and how they differ from personal lines",relevance:"Commercial = complex rating (class codes, exposure basis, experience mod), premium audit workflows and larger data models",activity:"Design a coverage package for a fictional restaurant; learn NCCI class code basics",resources:"IRMI.com; NCCI.com (Workers' Comp basics); The Institutes CPCU 500-series overview",deliverable:"Small-business insurance proposal",hours:7,roles:"All roles; BA & product configuration deepest"},
+{month:1,topic:"Life, Annuities & Health Basics",concepts:"Term, Whole, Universal (UL), Variable (VUL), Indexed (IUL) life; riders; underwriting classes; Annuities - fixed, variable, fixed-indexed, accumulation vs payout; Health - HMO/PPO/EPO/HDHP+HSA, ACA marketplace, Medicare/Medicaid, Medicare Advantage, Medigap",objectives:"Explain how life/annuity/health products differ from P&C (long-duration, cash value, beneficiaries)",relevance:"L&A and health systems are long-duration: illustrations, valuations, cash-value calcs, beneficiary and payout logic",activity:"Compare term vs whole life; draw lifecycle of an annuity contract",resources:"LOMA (loma.org) intro material; ACLI.com; Healthcare.gov / CMS.gov; AHIP",deliverable:"MONTH 2 ASSESSMENT - LOB quiz + one-page cheat sheet per LOB",hours:7,roles:"All roles; BA & product configuration deepest"},
+{month:2,topic:"Product Development & Rating",concepts:"Product definition, forms, rules, rates; ISO / AAIS / NCCI advisory organisations; Actuarial basics (loss cost, loss ratio, LCM, base rate x relativities); Rating algorithm & rating worksheet; Rate tables & effective dates",objectives:"Manually calculate a premium using a simplified rating algorithm",relevance:"Rating is the highest-risk build area - a wrong premium means regulatory and financial exposure for the client",activity:"Build an Excel rating calculator from a sample public rate filing (SERFF Filing Access)",resources:"SERFF Filing Access (public filings); CAS (casact.org) intro to ratemaking",deliverable:"Working Excel rating calculator",hours:7,status:"Not Started",roles:"BA, Rating developer, Actuarial liaison, QA"},
+{month:2,topic:"Underwriting & New Business",concepts:"Submission, quote, bind, issue; Underwriting guidelines; Eligibility & knockout rules; Referrals & authority levels; Third-party data - MVR, CLUE, credit-based insurance score, property inspections; Quote-to-bind ratio",objectives:"Walk through the new-business flow and explain each underwriting decision point",relevance:"Underwriting guidelines become rules-engine logic, decision tables and referral workflows",activity:"Convert 10 underwriting guidelines into a decision table",resources:"The Institutes AINS/CPCU underwriting texts; LexisNexis Risk Solutions overviews",deliverable:"Underwriting decision table",hours:6,status:"Not Started",roles:"BA, Rules developer, QA"},
+{month:2,topic:"Policy Administration Lifecycle",concepts:"New business, Endorsements / Mid-term changes, Out-of-sequence endorsements, Renewals, Non-renewal, Cancellation (flat, pro-rata, short-rate), Reinstatement, Rewrite; Policy term & effective dating; Earned vs Unearned premium",objectives:"Explain each transaction type and its premium effect",relevance:"Most policy-system complexity sits in transaction sequencing, effective/back-dating and pro-rata calculations",activity:"Calculate pro-rata vs short-rate refunds for 5 scenarios; draw a policy state diagram",resources:"Guidewire PolicyCenter public docs/overviews; Duck Creek Policy overviews",deliverable:"Policy lifecycle state diagram + refund calc sheet",hours:7,status:"Not Started",roles:"BA, Policy system developer, QA"},
+{month:2,topic:"Billing & Claims",concepts:"Billing: direct vs agency bill, payment plans, installments, fees, NSF, cancellation for non-payment, commissions. Claims: FNOL, coverage verification, reserves, adjusting, appraisal, settlement, payments, subrogation, salvage, litigation, SIU / fraud, catastrophe claims",objectives:"Trace a claim from FNOL to closure and a bill from invoice to cancellation-for-non-pay",relevance:"Billing and claims are batch and integration heavy; financial postings must reconcile to the general ledger",activity:"Map an end-to-end auto claim journey; list 15 billing business rules a system must enforce",resources:"Guidewire BillingCenter / ClaimCenter overviews; NICB.org (fraud)",deliverable:"MONTH 3 ASSESSMENT - end-to-end value chain flow diagram (quote-to-claim)",hours:7,status:"Not Started",roles:"BA, Billing/Claims developer, Finance integration, QA"},
+{month:3,topic:"US Regulatory Framework",concepts:"State-based regulation (McCarran-Ferguson Act 1945); 50+ State Departments of Insurance (DOI); NAIC - model laws, accreditation, SERFF; Federal Insurance Office (Dodd-Frank 2010); NCOIL; IAIS (global); Producer licensing (NIPR)",objectives:"Explain why US insurance is regulated by states and the role of the NAIC",relevance:"Requirements differ by state - solutions must be designed for state-specific variation from day one",activity:"Visit 3 state DOI websites (e.g., CA, TX, NY) and list their recent bulletins",resources:"naic.org; content.naic.org 'State Insurance Regulation'; state DOI sites",deliverable:"Regulator map (who regulates what)",hours:6,status:"Not Started",roles:"All roles; BA & PM deepest"},
+{month:3,topic:"Rate/Form Regulation, Solvency & Market Conduct",concepts:"Rate filing systems: prior approval, file-and-use, use-and-file, flex rating; Form filings; Cancellation/non-renewal notice periods by state; Surplus lines; Market Conduct exams; Solvency - Risk-Based Capital (RBC), ORSA, Statutory Accounting (SAP) vs GAAP, NAIC Annual Statement; Guaranty funds",objectives:"Describe how a rate/form change gets approved and how regulators examine carriers",relevance:"Rate/form effective dates and state notice rules must be implemented exactly as filed",activity:"Pick one SERFF filing and trace: filing -> approval -> effective date -> system change",resources:"SERFF Filing Access; NAIC Market Regulation Handbook; NAIC RBC overview",deliverable:"State notice-requirements matrix (5 states)",hours:7,status:"Not Started",roles:"All roles; BA & PM deepest"},
+{month:3,topic:"Data Privacy & Security Compliance",concepts:"GLBA (privacy notices, safeguards); NAIC Insurance Data Security Model Law (#668); NYDFS Cybersecurity Regulation (23 NYCRR 500); NAIC Privacy Model (#670/#672); CCPA/CPRA & other state privacy laws; HIPAA (health); FCRA (credit/MVR adverse action notices); PCI DSS (card payments)",objectives:"Identify which privacy/security rules apply to a given insurance system",relevance:"Drives data architecture, PII handling, encryption, access control, non-production data masking and audit logging",activity:"Create a PII inventory for a sample policy record and propose controls (masking, encryption, access) for production and non-production environments",resources:"FTC GLBA guidance; dfs.ny.gov Part 500; HHS.gov HIPAA; NAIC model law #668",deliverable:"PII & data-protection checklist",hours:7,status:"Not Started",roles:"Architect, Data engineer, DevOps, Developer, QA"},
+{month:3,topic:"Consumer Protection, Financial Crime & AI Governance",concepts:"Unfair Trade Practices Act; Unfair Claims Settlement Practices (claim acknowledgement/decision timelines); OFAC sanctions screening; AML / BSA & FinCEN rules (covered life & annuity products); Annuity Suitability / Best Interest (NAIC Model #275); SEC/FINRA for variable products; ERISA; ACA/CMS rules; E-SIGN & UETA (e-delivery/e-signature); ADA & WCAG 2.1 accessibility; NAIC Model Bulletin on Use of AI Systems by Insurers (2023); Colorado SB21-169 (unfair discrimination in AI/ external data)",objectives:"Map each regulation to the business process & system it affects",relevance:"Compliance rules become explicit requirements: timelines, screenings, notices and accessibility standards",activity:"Build a compliance traceability matrix: Regulation -> Requirement -> Design/Build -> Evidence",resources:"treasury.gov/ofac; FinCEN.gov; NAIC model laws; W3C WCAG; NAIC AI Model Bulletin",deliverable:"MONTH 4 ASSESSMENT - compliance traceability matrix + 30-question quiz",hours:7,status:"Not Started",roles:"BA, PM, QA, Compliance liaison"},
+{month:4,topic:"Core Insurance Platforms",concepts:"P&C suites: Guidewire InsuranceSuite (PolicyCenter, BillingCenter, ClaimCenter), Duck Creek, Majesco, Sapiens, Insurity, EIS; L&A: FAST, Oracle OIPA, Sapiens ALIS, LifePRO; Product configuration vs customisation; SaaS / cloud (Guidewire Cloud)",objectives:"Describe the modules of a core system and how they integrate",relevance:"Know the platform your project runs on - configuration-driven products need config-first design and delivery",activity:"Watch vendor demo videos; draw a system context diagram for a P&C carrier",resources:"Guidewire.com resources & Guidewire Education (if access); Duck Creek resources",deliverable:"System context diagram",hours:6,status:"Not Started",roles:"Developer, Architect, BA"},
+{month:4,topic:"Data Standards & Integrations",concepts:"ACORD standards - forms (e.g., 25 COI, 125, 126, 140), ACORD XML / AL3 / NGDS; ISO ERC; Third-party integrations: LexisNexis (CLUE, MVR), Verisk, credit bureaus, VIN decoding, geocoding, payment gateways, document/print vendors; REST/SOAP APIs, messaging, batch files",objectives:"Read an ACORD XML message and map fields to policy data",relevance:"Integration, API and data-mapping work makes up a large share of insurance project effort",activity:"Map 20 fields of an ACORD form/XML to a sample policy; practise API calls in Postman with mock services",resources:"acord.org (standards overview); Postman Learning Center",deliverable:"Field mapping document + Postman collection",hours:7,status:"Not Started",roles:"Integration developer, Architect, QA"},
+{month:4,topic:"Documents, Reporting & Data",concepts:"Policy document generation & forms inclusion logic (Smart Communications, OpenText Exstream, Duck Creek Docs); Statistical reporting to ISO/NCCI/AAIS; NAIC Annual Statement & Schedule P (basic); Data warehouse, BI dashboards; KPIs - loss ratio, combined ratio, retention, hit ratio",objectives:"Explain what reports regulators/bureaus require and how data flows to them",relevance:"Document, reporting and data pipelines are major workstreams on every core-system programme",activity:"Calculate loss ratio and combined ratio from a sample data set in Excel",resources:"NAIC Annual Statement instructions (overview); ISO statistical plans overview",deliverable:"KPI calculation workbook",hours:6,status:"Not Started",roles:"Data engineer, BI developer, Document developer"},
+{month:4,topic:"Emerging Trends & InsurTech",concepts:"Telematics / Usage-Based Insurance (UBI); AI/ML in underwriting & claims (straight-through processing, image-based damage estimation); Embedded insurance; Parametric insurance; Customer & agent portals, mobile apps; Cloud migration; Climate/CAT modelling",objectives:"Discuss how technology is changing insurance and the new risks it introduces",relevance:"Shapes tomorrow's projects: AI governance, data pipelines, telematics, embedded APIs, omnichannel journeys",activity:"Write a 1-page brief on one InsurTech trend and its project and delivery implications",resources:"McKinsey / Deloitte annual insurance outlook reports; III research",deliverable:"MONTH 5 ASSESSMENT - trend brief + platform/integration quiz",hours:6,status:"Not Started",roles:"Architect, Data/AI engineer, PM"},
+{month:5,topic:"Insurance IT Project Landscape & Delivery Models",concepts:"Project types: core system (policy/billing/claims) implementation, legacy modernisation & cloud migration, version upgrades, new product/state rollouts, regulatory change, digital portals & mobile, data & analytics, integration/API programmes; Carrier vs platform vendor vs System Integrator (SI) roles; Engagement models - T&M, fixed price, managed services/AMS, onshore-offshore; Agile/SAFe in insurance; Programme governance & steering committees",objectives:"Describe a typical insurance IT programme, who is involved and how work flows between client, vendor and IT services team",relevance:"Shows where you fit on a client engagement and what a carrier expects from an IT services partner",activity:"Map a sample Guidewire/Duck Creek implementation programme: workstreams, teams, phases and release plan",resources:"Guidewire / Duck Creek implementation methodology overviews; Scaled Agile (scaledagile.com); Celent / Gartner insurer IT overviews",deliverable:"Programme structure diagram + stakeholder map",hours:7,status:"Not Started",roles:"All roles; PM & Delivery lead deepest"},
+{month:5,topic:"Requirements, Product Design & Fit-Gap",concepts:"Discovery workshops; current/future-state process maps (BPMN); epics & user stories with insurance acceptance criteria; Product specification per state (coverages, terms, rating, forms, rules); Fit-gap vs out-of-the-box (OOTB) base product; Configuration vs customisation decisions; Traceability to rate/form filings and regulations; Change control",objectives:"Turn a product filing and a business process into backlog items and a fit-gap",relevance:"Unclear or untraced requirements are the top cause of rework and compliance gaps on insurance projects",activity:"Write 10 user stories (with acceptance criteria) for a Personal Auto endorsement flow; produce a fit-gap for 15 requirements",resources:"IIBA BABOK overview; SERFF Filing Access; vendor base-product documentation",deliverable:"Product spec extract + user stories + fit-gap sheet",hours:7,status:"Not Started",roles:"BA / Product Owner, Developer, QA"},
+{month:5,topic:"Solution Architecture, Build & Configuration",concepts:"Reference architecture: core suite, rating engine, rules engine, document composition, portals, integration layer, data platform; Product configuration tooling (e.g., Guidewire Product Designer & Gosu, Duck Creek Author/Express); Integration patterns - REST APIs, events/messaging, batch files, ACORD messages; Cloud (AWS/Azure, Guidewire Cloud) & SaaS upgrade cadence; DevOps - branching, CI/CD, environment & configuration promotion; Non-functional needs - quote response time, batch windows, security, availability",objectives:"Explain how insurance requirements are realised through configuration, code and integrations",relevance:"Knowing the platform's configuration model avoids costly over-customisation and upgrade lock-in",activity:"Draw a solution architecture for a Personal Auto rollout; build a small rating API (or mock) driven by a rate table",resources:"Guidewire developer & cloud docs; Duck Creek docs; AWS / Azure insurance reference architectures; OWASP.org",deliverable:"Solution architecture diagram + rating API prototype",hours:7,status:"Not Started",roles:"Developer, Architect, DevOps"},
+{month:5,topic:"Data Migration, Integration & Reporting",concepts:"Legacy conversion strategies (bulk load vs convert-on-renewal); source-to-target mapping; data quality & cleansing; balancing & reconciliation (policy counts, in-force premium, open reserves, outstanding balances); cut-over of third-party integrations; Downstream feeds - data warehouse, statistical reporting (ISO/NCCI), finance/GL, reinsurance; Data governance & PII handling",objectives:"Plan a policy/claims data conversion with reconciliation controls",relevance:"Conversion and financial reconciliation decide whether a go-live succeeds - errors surface as wrong bills, claims and regulatory reports",activity:"Create a source-to-target mapping for 25 policy fields and a reconciliation checklist",resources:"Platform vendor data-migration guides; DAMA DMBOK overview",deliverable:"Mapping document + reconciliation checklist",hours:7,status:"Not Started",roles:"Data engineer, Architect, BA"},
+{month:5,topic:"Quality, Compliance, Release & Production Support",concepts:"Shared quality practices - definition of done, unit/SIT/UAT/regression ownership, test data & environments; Compliance sign-off & audit evidence; Regulatory change process (DOI bulletin -> requirement -> build -> evidence); State-by-state release planning, cutover runbooks, go/no-go; Hypercare; ITIL incident/problem/change management; SLAs on AMS contracts; Security, SOC 2 and vendor-risk reviews",objectives:"Describe how an insurance release moves from build to production and is supported afterwards",relevance:"Carriers judge IT partners on stable releases, regulatory dates met and SLA performance",activity:"Draft a cutover plan and go/no-go checklist for a 2-state release; convert one state DOI bulletin into a change request",resources:"ITIL 4 Foundation overview; state DOI bulletins; AICPA SOC 2 overview",deliverable:"Cutover runbook + regulatory change request",hours:7,status:"Not Started",roles:"PM, DevOps, QA, Production support"},
+{month:5,topic:"Capstone Project & Final Assessment",concepts:"Project simulation - 'Personal Auto product launch in Texas & California' for a fictional carrier: project charter & scope, product and regulatory requirements, solution architecture, integrations & data conversion approach, compliance traceability matrix, release & cutover plan, RAID log, estimate and team structure",objectives:"Demonstrate end-to-end domain + project delivery competency",relevance:"Portfolio-ready proof that you can contribute from day one on a US insurance account",activity:"Present the capstone to a project lead / domain panel - each person also presents a deep-dive for their own role (see 'Roles & Project Focus' tab); plan next certification",resources:"All prior resources; Roles & Project Focus tab; Certifications tab",deliverable:"MONTH 6 / FINAL ASSESSMENT - capstone presentation + 50-question domain exam",hours:8,status:"Not Started",roles:"All roles"}
+];
+const roles = [
+["Business Analyst / Product Owner","Runs discovery workshops, writes user stories and product specs, owns fit-gap and traceability to filings","5-14, 16, 22","Lines of business, coverages, rating, underwriting rules, policy transactions, state rules","Process maps, product spec, user stories, fit-gap, traceability matrix","Requirements & product spec for the TX/CA Auto launch"],
+["Developer / Configuration Specialist","Configures the product model, rating, rules and workflows; builds custom code and integrations","9-12, 17-18, 23","Rating algorithms, transaction types, effective dating, platform configuration model, ACORD","Product configuration, rating tables, rules, integration code, unit tests","Rating & endorsement build design incl. a working rating API"],
+["Solution / Integration Architect","Designs the target architecture, integration patterns, cloud set-up and non-functional design","15, 17-18, 20, 23","Core platform landscape, data standards, third-party data, security & privacy rules","Solution architecture, integration specs, NFRs, design decisions log","Target architecture & integration approach"],
+["Data Engineer / BI Developer","Builds data conversion, warehouse feeds, statistical & regulatory reporting and KPIs","12, 15, 19, 24","Earned/unearned premium, reserves, loss & combined ratio, stat reporting, PII rules","Source-to-target mappings, ETL jobs, reconciliation reports, dashboards","Data conversion & reconciliation plan"],
+["QA / Test Engineer","Validates rating, transactions, integrations and compliance; builds regression automation","9-12, 16, 22, 25","Rating, policy lifecycle, billing & claims flows, state notice rules, compliance requirements","Test strategy, test cases, automation suites, defect reports, evidence packs","Quality approach & compliance evidence plan"],
+["Project Manager / Scrum Master","Plans scope, releases and state rollouts; manages client stakeholders, RAID and change control","3, 13-14, 21, 25","Value chain, regulatory calendar & filing timelines, programme structures, engagement models","Project plan, release roadmap, RAID log, status reports, change requests","Project charter, release plan & RAID log"],
+["DevOps / Cloud Engineer","Builds CI/CD pipelines, environments and configuration promotion; supports cutover","15, 17, 23, 25","Data security rules (NYDFS, NAIC #668), PII in non-prod, batch windows, release cadence","Pipelines, environment plan, infrastructure-as-code, cutover runbook steps","Environment & deployment strategy"],
+["Production Support / AMS Engineer","Handles incidents, batch monitoring, hot-fixes and SLA reporting after go-live","11-12, 14, 21, 25","Transaction flows, billing/claims batch jobs, regulatory timelines, claim SLAs","Runbooks, incident/problem records, SLA reports, knowledge articles","Hypercare & support model"]
+];
+const regulators = [
+["1","State Departments of Insurance (DOI)","State regulator","All lines","Primary regulators: licensing, rate & form approval, market conduct, solvency, consumer complaints","Product configuration, rates, forms and notices vary by state; requirements and releases are planned state by state"],
+["2","NAIC - National Association of Insurance Commissioners","Standard-setting org (state regulators)","All lines","Drafts model laws, accreditation, financial data, SERFF, RBC, Annual Statement","Model laws (privacy, data security, AI) define common requirements across most client states"],
+["3","SERFF (System for Electronic Rate & Form Filing)","NAIC filing platform","P&C, L&A, Health","Electronic submission of rate, rule and form filings to states","Approved rates/forms are the source of truth for rating tables, forms configuration and acceptance criteria"],
+["4","Federal Insurance Office (FIO) - US Treasury","Federal (monitoring)","All lines","Created by Dodd-Frank (2010); monitors industry, represents US internationally; no direct regulatory authority","Awareness only"],
+["5","McCarran-Ferguson Act (1945)","Federal law","All lines","Leaves insurance regulation to the states","Explains why solutions must support state-level variation"],
+["6","NCOIL - National Council of Insurance Legislators","Legislators' organisation","All lines","Develops model legislation for state legislatures","Awareness only"],
+["7","NIPR - National Insurance Producer Registry","Producer licensing utility","All lines","Agent/producer licensing & appointments","Producer licence/appointment validation in agent portals and commission systems (NIPR integration)"],
+["8","GLBA - Gramm-Leach-Bliley Act","Federal law (FTC/states)","All lines","Privacy notices & safeguarding of customer financial information","Privacy notices in document generation; PII safeguards; data masking in non-production environments"],
+["9","NAIC Insurance Data Security Model Law (#668)","NAIC model law (adopted by many states)","All lines","Information security programme, risk assessment, breach notification to commissioner","Information security controls: access management, logging, incident response, oversight of IT vendors"],
+["10","NYDFS 23 NYCRR Part 500","NY state cyber regulation","Insurers licensed in NY","Cybersecurity programme, MFA, encryption, audit trails, CISO, annual certification","MFA, encryption, audit trails, access reviews; security obligations flow down to IT service providers"],
+["11","CCPA / CPRA & other state privacy laws","State privacy laws","All lines (with GLBA carve-outs)","Consumer rights: access, delete, opt-out, data minimisation","Data subject request workflows, consent capture, retention and deletion jobs"],
+["12","HIPAA / HITECH","Federal (HHS)","Health (and some life/LTC)","Protects Protected Health Information (PHI)","PHI controls, access logging, Business Associate Agreements with IT vendors; EDI 834/837/835 integrations"],
+["13","FCRA - Fair Credit Reporting Act","Federal (FTC/CFPB)","Personal lines","Use of consumer reports (credit, CLUE, MVR) & adverse action notices","Adverse action notice triggers and content in rating/underwriting flows; consumer-report integrations"],
+["14","OFAC - Office of Foreign Assets Control","Federal (US Treasury)","All lines","Sanctions screening (SDN list) - prohibits dealings with sanctioned parties","Screening integration at quote, bind and claim payment; hold/release workflow"],
+["15","FinCEN - AML / Bank Secrecy Act","Federal (US Treasury)","Covered life & annuity products","AML programme, suspicious activity reports (SAR)","AML alerting, case management and SAR reporting workflows"],
+["16","NAIC Annuity Suitability / Best Interest Model (#275)","NAIC model regulation","Annuities","Recommendations must be in consumer's best interest; training & documentation","Suitability questionnaire, rules engine logic and documentation retention"],
+["17","SEC & FINRA","Federal / SRO","Variable life & variable annuities","Securities registration, broker-dealer conduct, Reg BI","Disclosures, prospectus delivery and broker-dealer system integrations"],
+["18","CMS - Centers for Medicare & Medicaid Services / ACA","Federal (HHS)","Health, Medicare Advantage, Part D","Marketplace rules, Medicare program rules, essential health benefits","Enrolment, eligibility, EDI and plan-rule implementation"],
+["19","Department of Labor - ERISA","Federal","Employer group benefits","Fiduciary & disclosure rules for employer-sponsored plans","Group benefits disclosures and claims-appeal timelines built into workflow"],
+["20","FEMA - National Flood Insurance Program (NFIP)","Federal program","Flood","Federal flood insurance; Risk Rating 2.0","Flood zone data, Risk Rating 2.0 rating, Write Your Own (WYO) carrier integrations"],
+["21","Unfair Trade Practices & Unfair Claims Settlement Practices Acts","State laws (NAIC models)","All lines","Prohibit misrepresentation, discrimination; set claim acknowledgement/decision timelines","Claim SLA timers, diary/task automation and letter templates"],
+["22","E-SIGN Act & UETA","Federal / state","All lines","Validity of electronic signatures and e-delivery with consent","E-consent capture, e-delivery and e-signature vendor integration"],
+["23","ADA / WCAG 2.1 AA","Federal law / standard","Customer-facing digital channels","Digital accessibility for people with disabilities","Accessible UI and document design; accessibility checks in the definition of done"],
+["24","NAIC Model Bulletin: Use of AI Systems by Insurers (2023) & Colorado SB21-169","NAIC bulletin / state law","All lines","Governance, testing & documentation of AI/ML and external data to avoid unfair discrimination","AI/ML model governance, documentation, bias/fairness checks and explainability of external data use"],
+["25","PCI DSS","Industry standard (card brands)","All lines taking card payments","Protecting cardholder data","Payment tokenisation, hosted payment pages, no card data in logs or non-production; reducing PCI scope"],
+["26","Statutory Accounting (SAP) & Risk-Based Capital (RBC)","NAIC / state solvency regime","All lines","Conservative accounting & capital adequacy; ORSA","Finance and actuarial data feeds; Annual Statement reporting pipelines"]
+];
+const scenarios = [
+["TS-001","Rating","New business quote - base premium matches filed rating manual for a single driver/vehicle","Personal Auto","High","Policy admin, Rating engine"],
+["TS-002","Rating","Rate version selected by policy effective date across a rate change boundary","All","High","Rating engine, Rate tables"],
+["TS-003","Rating","Driver age boundaries (e.g. 15/16, 24/25, 69/70) select the correct rating factors","Personal Auto","High","Rating engine"],
+["TS-004","Rating","Multi-policy / multi-vehicle / good-student discounts applied & capped correctly","Personal Auto","Medium","Rating engine, Policy admin"],
+["TS-005","Underwriting","Knockout rule declines ineligible risk with correct decline reason","All","High","Rules engine, Policy admin"],
+["TS-006","Underwriting","Referral raised when limit exceeds agent authority; UW approval releases bind","All","Medium","Rules engine, Workflow, Agent portal"],
+["TS-007","Underwriting","MVR/CLUE order, response parsing, and violation surcharge applied","Personal Auto","High","Policy admin, MVR/CLUE integration (LexisNexis)"],
+["TS-008","Compliance","Adverse action (FCRA) notice generated when credit-based score worsens premium","Personal lines","High","Rating engine, Credit integration, Document generation"],
+["TS-009","Compliance","OFAC screening triggered at bind and before claim payment; hit stops processing","All","High","Policy admin, Claims, OFAC screening service"],
+["TS-010","Compliance","State cancellation/non-renewal notice sent with state-required lead days & wording","All","High","Policy admin, Document generation, Print/mail vendor"],
+["TS-011","Compliance","PII masked in non-production environments and never written to logs","All","High","Non-production environments, Logging, Data masking tools"],
+["TS-012","Compliance","Customer portal meets WCAG 2.1 AA (keyboard navigation, screen reader labels)","All","Medium","Customer portal, Document generation"],
+["TS-013","Policy","Mid-term endorsement adds vehicle - pro-rata additional premium correct","Personal Auto","High","Policy admin, Rating engine"],
+["TS-014","Policy","Out-of-sequence endorsement re-rates subsequent transactions correctly","All","High","Policy admin, Rating engine"],
+["TS-015","Policy","Insured-requested cancellation - short-rate / pro-rata refund per state rule","All","High","Policy admin, Billing"],
+["TS-016","Policy","Reinstatement after cancellation for non-payment within allowed window","All","Medium","Policy admin, Billing"],
+["TS-017","Policy","Renewal batch generates renewal offer with new rates & forms N days before expiry","All","High","Batch scheduler, Policy admin, Rating, Documents"],
+["TS-018","Policy","Correct forms/endorsements attached on the dec page per state & coverage","All","Medium","Document generation, Product model"],
+["TS-019","Billing","Installment schedule & fees calculated per payment plan","All","Medium","Billing"],
+["TS-020","Billing","Missed payment triggers notice of cancellation then cancellation for non-pay","All","High","Billing, Policy admin, Document generation"],
+["TS-021","Billing","Refund of unearned premium after cancellation disbursed correctly","All","Medium","Billing, Payments/disbursement"],
+["TS-022","Claims","FNOL created, coverage verified against policy in force on date of loss","All","High","Claims, Policy admin"],
+["TS-023","Claims","Claim on a date of loss outside policy period is denied/flagged","All","High","Claims, Policy admin"],
+["TS-024","Claims","Reserve creation & payments do not exceed policy limits; deductible applied","All","High","Claims, Finance/GL"],
+["TS-025","Claims","Subrogation recovery reduces net incurred and reimburses deductible","Personal Auto","Medium","Claims, Billing, Finance/GL"],
+["TS-026","Claims","Claim acknowledgement letter within state Unfair Claims Practices timeline","All","High","Claims, Document generation, Workflow"],
+["TS-027","Integration","ACORD XML from agency system creates the correct quote","All","Medium","Integration layer (ACORD), Policy admin"],
+["TS-028","Life & Annuity","Free-look cancellation returns full premium within state free-look period","Life / Annuity","High","L&A admin, Billing"],
+["TS-029","Life & Annuity","Annuity suitability questionnaire blocks unsuitable recommendation","Annuity","High","L&A admin, Rules engine, Agent portal"],
+["TS-030","Non-functional","Renewal batch for 100k policies completes inside the agreed batch window","All","Medium","Batch scheduler, Infrastructure, Monitoring"]
+];
+const glossary = [
+["1","Premium","Amount paid by the policyholder for coverage"],
+["2","Deductible","Amount the insured pays before the insurer pays a loss"],
+["3","Limit of Liability","Maximum amount the insurer will pay"],
+["4","Peril","Cause of loss (fire, theft, wind)"],
+["5","Hazard","Condition that increases the chance or severity of a loss"],
+["6","Exposure","Unit of risk used for rating (car-year, payroll, sq ft)"],
+["7","Declarations (Dec) Page","Policy page listing insured, term, coverages, limits, premium"],
+["8","Endorsement","Amendment that changes a policy's terms"],
+["9","Exclusion","Something the policy does not cover"],
+["10","Rider","Add-on to a life/health policy (similar to an endorsement)"],
+["11","Binder","Temporary evidence of coverage until the policy is issued"],
+["12","FNOL","First Notice of Loss - the first report of a claim"],
+["13","Reserve","Money set aside for expected claim payments"],
+["14","Subrogation","Insurer recovers its payment from the at-fault party"],
+["15","Salvage","Recovered value of damaged property after a total loss settlement"],
+["16","ACV","Actual Cash Value = replacement cost minus depreciation"],
+["17","RCV","Replacement Cost Value - cost to replace new, without depreciation"],
+["18","Coinsurance","Property clause requiring insurance to a % of value, else penalty"],
+["19","Earned Premium","Portion of premium for the period of coverage already provided"],
+["20","Unearned Premium","Portion of premium for coverage not yet provided"],
+["21","Pro-rata Cancellation","Refund of unearned premium in exact proportion"],
+["22","Short-rate Cancellation","Refund less a penalty when the insured cancels"],
+["23","Flat Cancellation","Cancellation from inception - full premium returned"],
+["24","Out-of-Sequence Endorsement (OOSE)","Change effective before an already processed later change"],
+["25","Loss Ratio","Incurred losses / earned premium"],
+["26","Combined Ratio","Loss ratio + expense ratio; <100% = underwriting profit"],
+["27","Admitted Carrier","Insurer licensed by the state; rates/forms regulated; guaranty fund protection"],
+["28","Surplus Lines (E&S)","Non-admitted market for hard-to-place risks"],
+["29","MGA","Managing General Agent - has underwriting authority from a carrier"],
+["30","TPA","Third Party Administrator - handles claims/admin for others"],
+["31","Reinsurance","Insurance for insurers (treaty or facultative)"],
+["32","CLUE","Comprehensive Loss Underwriting Exchange - prior claims history (LexisNexis)"],
+["33","MVR","Motor Vehicle Record - driving history"],
+["34","Insurance Score","Credit-based score used in rating where permitted"],
+["35","UM / UIM","Uninsured / Underinsured Motorist coverage"],
+["36","PIP","Personal Injury Protection - no-fault medical/lost wage coverage"],
+["37","Rate Filing","Submission of rates to a state DOI for approval/acknowledgement"],
+["38","ISO","Insurance Services Office (Verisk) - advisory forms, loss costs, stat reporting"],
+["39","NCCI","National Council on Compensation Insurance - workers' comp data & rating"],
+["40","ACORD","Non-profit that sets insurance data & forms standards"],
+["41","PAS","Policy Administration System"],
+["42","Experience Mod (EMR)","Workers' comp factor based on an employer's loss history"],
+["43","Cash Value","Savings component of permanent life insurance"],
+["44","Beneficiary","Person who receives life insurance proceeds"],
+["45","Free Look Period","Period after delivery during which a life/annuity policy can be returned for refund"],
+["46","Lapse","Termination of a policy for non-payment"],
+["47","Grace Period","Time after due date during which premium can be paid without lapse"],
+["48","Underwriting","Evaluating and pricing a risk; accept/decline decision"],
+["49","Market Conduct Exam","Regulator review of an insurer's sales, underwriting, claims practices"],
+["50","Guaranty Fund","State fund that pays claims of insolvent admitted insurers"],
+["51","OOTB (Out-of-the-Box)","Base functionality delivered by the platform vendor without customisation"],
+["52","Configuration vs Customisation","Changing behaviour through vendor tools/settings vs writing custom code; customisation raises upgrade cost"],
+["53","Fit-Gap Analysis","Comparing requirements with OOTB capability to identify gaps and decide how to close them"],
+["54","Product Model","The configured definition of coverages, terms, limits, rules and forms inside a policy system"],
+["55","Rating Engine","Component that calculates premium from rate tables and the rating algorithm"],
+["56","Rules Engine","Component that executes underwriting, eligibility, validation and referral rules"],
+["57","Data Conversion / Migration","Moving policy, billing and claims data from legacy systems to the new platform"],
+["58","Convert-on-Renewal","Migration approach where each policy moves to the new system at its next renewal"],
+["59","Cutover","Planned switch from old to new system, including final data loads and the go/no-go decision"],
+["60","Hypercare","Period of heightened support immediately after go-live"],
+["61","SIT / UAT","System Integration Testing / User Acceptance Testing phases of a project"],
+["62","System Integrator (SI)","IT services firm that implements and integrates a carrier's platforms"],
+["63","AMS","Application Maintenance & Support - ongoing post-go-live support engagement governed by SLAs"],
+["64","RAID Log","Project log of Risks, Assumptions, Issues and Dependencies"],
+["65","State Rollout","Releasing a product state by state as rate/form filings are approved"]
+];
+const certifications = [
+["The Institutes - Associate in General Insurance (AINS) / INS 21-23","Foundational P&C","Beginner","Months 1-3","theinstitutes.org","Best first credential for anyone on a P&C project (BA, developer, QA, PM)"],
+["State P&C Producer Pre-licensing course (e.g., Kaplan, ExamFX)","P&C fundamentals & state law","Beginner","Months 1-4","kaplanfinancial.com / examfx.com","Optional - very practical overview of state rules"],
+["LOMA - Associate, Customer Service (ACS) / FLMI","Life & Annuity","Beginner-Intermediate","Months 2-6","loma.org","If working on L&A programmes"],
+["AHIP - Professional Academy for Health","Health insurance","Beginner-Intermediate","Months 2-6","ahip.org","Long-term career credential for domain leads and senior BAs"],
+["The Institutes - CPCU (Chartered Property Casualty Underwriter)","Advanced P&C","Advanced","After 6 months","theinstitutes.org","Long-term career credential"],
+["Guidewire Education - InsuranceSuite analyst / developer / cloud tracks","Platform","Intermediate","Month 5-6","education.guidewire.com","If your project uses Guidewire - role-based tracks for analysts and developers (partner access)"],
+["Duck Creek University","Platform","Intermediate","Month 5-6","duckcreek.com","If your project uses Duck Creek"],
+["ISTQB Certified Tester Foundation Level (CTFL)","QA fundamentals","Beginner","Any time","istqb.org","For QA / test roles - pairs well with domain knowledge"],
+["INS - The Institutes 'Insurance Data Analytics' (AIDA)","Data","Intermediate","After 6 months","theinstitutes.org","For data, BI and analytics roles"],
+["IIBA ECBA / CCBA","Business analysis","Beginner-Intermediate","Months 4-6","iiba.org","For BAs and product owners"],
+["PMI CAPM / PMP or Scrum.org PSM I","Project & delivery management","Beginner-Advanced","Any time","pmi.org / scrum.org","For PMs, scrum masters and delivery leads"],
+["SAFe for Teams / SAFe POPM","Scaled agile delivery","Intermediate","Any time","scaledagile.com","Many large insurance programmes run on SAFe"],
+["AWS or Azure Solutions Architect - Associate","Cloud architecture","Intermediate","After 6 months","aws.amazon.com / learn.microsoft.com","For architects, developers and DevOps on cloud migrations"],
+["ITIL 4 Foundation","IT service management","Beginner","Month 6+","peoplecert.org","For production support / AMS roles"]
+];
+const freeResources = [
+["Insurance Information Institute","iii.org","Free consumer & industry explainers, facts & statistics"],
+["NAIC","naic.org / content.naic.org","Model laws, consumer guides, market share data, regulator directory"],
+["SERFF Filing Access","filingaccess.serff.com","Public rate & form filings - real-world reference for rating tables, forms and requirements"],
+["State Departments of Insurance","e.g., tdi.texas.gov, insurance.ca.gov, dfs.ny.gov","Bulletins, regulations, consumer guides"],
+["IRMI","irmi.com","Commercial insurance & risk management glossary/articles"],
+["ACORD","acord.org","Data standards and forms"],
+["Casualty Actuarial Society","casact.org","Intro ratemaking material"],
+["NICB","nicb.org","Insurance fraud & vehicle theft"],
+["Federal Insurance Office","home.treasury.gov","Federal perspective & annual reports"],
+["Book: 'Insurance Theory and Practice' / 'Principles of Risk Management and Insurance' (Rejda)","Library / bookstores","Classic textbook for fundamentals"]
+];
+
+const page = document.getElementById("content");
+const nav = document.getElementById("sideLinks");
+const key = "insuranceRoadmapWorkbookProgress";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch { saved = {}; }
+if (!saved || typeof saved !== "object") saved = {};
+saved.weeks ||= {};
+saved.scenarios ||= {};
+let current = {type:"overview",index:0};
+const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const monthWeekIndexes = mi => weeks.map((w,i)=>w.month===mi?i:-1).filter(i=>i>=0);
+const navPages = [
+  ["overview","Overview"],["progress","Progress Tracker"],["roles","Roles & Project Focus"],
+  ["regulators","Regulators & Compliance"],["scenarios","Project Scenarios"],
+  ["glossary","Glossary"],["resources","Certifications & Resources"]
+];
+function renderNav() {
+  const search = document.getElementById("navSearch").value.trim().toLowerCase();
+  let html = navPages.map(([id,label]) => `<button class="side-link ${current.type===id?"active":""}" data-page="${id}">${esc(label)}</button>`).join("");
+  html += `<div class="side-group">Week-by-week roadmap</div>`;
+  months.forEach((m,mi) => {
+    html += `<div class="side-group">Month ${mi+1} · ${esc(m.name)}</div>`;
+    monthWeekIndexes(mi).forEach(i => {
+      const w=weeks[i];
+      if (!search || `${w.topic} ${w.concepts} ${w.objectives}`.toLowerCase().includes(search)) {
+        html += `<button class="side-link week-side ${current.type==="week"&&current.index===i?"active":""}" data-week="${i}">Week ${i+1}: ${esc(w.topic)}</button>`;
+      }
+    });
+  });
+  nav.innerHTML=html;
+  nav.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  nav.querySelectorAll("[data-week]").forEach(b=>b.addEventListener("click",()=>showWeek(Number(b.dataset.week))));
+}
+function topActive() {
+  document.querySelectorAll(".toplinks button").forEach(b=>{
+    const active = b.dataset.page===current.type || (b.dataset.page==="roadmap"&&current.type==="week");
+    b.classList.toggle("active",active);
+  });
+}
+function shell(title, intro, body, crumb="Insurance Domain Learning Roadmap (USA)") {
+  page.innerHTML=`<div class="breadcrumb">${esc(crumb)}</div><h1>${esc(title)}</h1><p class="intro">${intro}</p><hr class="rule">${body}<div class="pager"><span class="pager-spacer"></span><button class="btn" data-next="true">Next ❯</button></div>`;
+  const next=page.querySelector("[data-next]");
+  next.addEventListener("click",nextPage);
+}
+function showPage(id) {
+  current={type:id,index:0};
+  document.body.classList.remove("menu-open");
+  topActive(); renderNav();
+  if(id==="overview") renderOverview();
+  else if(id==="roadmap") renderRoadmap();
+  else if(id==="progress") renderProgress();
+  else if(id==="roles") renderRoles();
+  else if(id==="regulators") renderRegulators();
+  else if(id==="scenarios") renderScenarios();
+  else if(id==="glossary") renderGlossary();
+  else if(id==="resources") renderResources();
+}
+function showWeek(i) {
+  current={type:"week",index:i};
+  document.body.classList.remove("menu-open"); topActive(); renderNav(); renderWeek(i);
+}
+function pagerMarkup(i) {
+  return `<div class="pager">${i>0?`<button class="btn gray" data-prev="${i-1}">❮ Previous</button>`:`<span></span>`}<button class="btn" data-next-week="${Math.min(i+1,weeks.length-1)}">Next ❯</button></div>`;
+}
+function bindWeekPager(i) {
+  page.querySelector("[data-prev]")?.addEventListener("click",e=>showWeek(Number(e.currentTarget.dataset.prev)));
+  page.querySelector("[data-next-week]")?.addEventListener("click",e=>showWeek(Number(e.currentTarget.dataset.nextWeek)));
+}
+function field(title,value,full=false) {
+  return `<div class="lesson-field${full?" full":""}"><h4>${esc(title)}</h4><p>${esc(value)}</p></div>`;
+}
+function renderWeek(i) {
+  const w=weeks[i], month=months[w.month], data=saved.weeks[i]||{};
+  page.innerHTML=`<div class="breadcrumb">Roadmap &gt; Month ${w.month+1}: ${esc(month.name)}</div>
+  <h1>Week ${i+1}: ${esc(w.topic)}</h1>
+  <p class="intro">${esc(month.name)} · ${w.hours} estimated hours</p>
+  <div class="actions"><button class="btn gray" onclick="showPage('roadmap')">All weeks</button><button class="btn" onclick="window.print()">Print this lesson</button></div>
+  <div class="lesson-grid">
+    ${field("Key Concepts to Learn",w.concepts,true)}
+    ${field("Learning Objectives",w.objectives)}
+    ${field("Why it matters on the project",w.relevance)}
+    ${field("Hands-on Activities",w.activity)}
+    ${field("Recommended Resources",w.resources)}
+    ${field("Deliverable / Assessment",w.deliverable)}
+    ${field("Key Roles",w.roles)}
+  </div>
+  <div class="edit-row">
+    <label>Status<select data-status="${i}"><option${(data.status||w.status)==="Not Started"?" selected":""}>Not Started</option><option${data.status==="In Progress"?" selected":""}>In Progress</option><option${data.status==="Completed"?" selected":""}>Completed</option></select></label>
+    <label>Start Date<input type="date" data-start="${i}" value="${esc(data.start||"")}"></label>
+    <label>Completed On<input type="date" data-completed="${i}" value="${esc(data.completed||"")}"></label>
+    <label>Notes<input type="text" maxlength="500" data-notes="${i}" value="${esc(data.notes||"")}"></label>
+  </div>
+  ${pagerMarkup(i)}`;
+  page.querySelectorAll("[data-status],[data-start],[data-completed],[data-notes]").forEach(el=>el.addEventListener("change",()=>{
+    const idx=Number(el.dataset.status??el.dataset.start??el.dataset.completed??el.dataset.notes);
+    saved.weeks[idx] ||= {status:weeks[idx].status};
+    if(el.dataset.status!==undefined) saved.weeks[idx].status=el.value;
+    if(el.dataset.start!==undefined) saved.weeks[idx].start=el.value;
+    if(el.dataset.completed!==undefined) saved.weeks[idx].completed=el.value;
+    if(el.dataset.notes!==undefined) saved.weeks[idx].notes=el.value;
+    save();
+  }));
+  bindWeekPager(i);
+}
+function renderOverview() {
+  const how=[
+    ["Roadmap","Week-by-week plan: topics, concepts, objectives, project relevance, activities, resources, deliverables and key roles."],
+    ["Progress Tracker","Auto-calculated progress by month from the Status column on the Roadmap tab."],
+    ["Roles & Project Focus","What each project role does on a US insurance engagement and which weeks to go deepest on."],
+    ["Regulators & Compliance","Key US regulators, laws and standards and their impact on requirements, design, build, data and operations."],
+    ["Project Scenarios","End-to-end insurance business scenarios to work through in your own role during Month 6."],
+    ["Glossary","65 core insurance and insurance-IT-project terms."],
+    ["Certifications & Resources","Domain and role-based credentials plus free learning sources."]
+  ];
+  const roadmapRows=months.map((m,i)=>`<tr><td>Month ${i+1}</td><td>${esc(m.name)}</td><td>${esc(m.outcome)}</td><td>${m.weeks}</td><td>${m.hours}</td><td>${progressPct(i)}%</td></tr>`).join("");
+  shell("Insurance Domain Learning Roadmap (USA) - 6 Months for IT Project Teams",
+    "Purpose: take any IT professional (BA, developer, architect, QA, data, PM, DevOps, support) from zero insurance knowledge to being productive on US insurance client projects (P&C, Life & Annuity, Health) delivered by an IT services team - with a strong focus on US regulators, compliance and how they shape solutions. Pace: ~6-8 hours/week, 26 weeks.",
+    `<h2>How to use this workbook</h2><div class="table-wrap"><table><tbody>${how.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+    <div class="callout yellow">Legend: Yellow cells on the Roadmap tab (Status, Start Date, Completed On, Notes) are for you to fill in. Everything else is calculated or reference content.</div>
+    <h2>Roadmap at a glance</h2><div class="table-wrap"><table><thead><tr><th>Month</th><th>Theme</th><th>Outcome</th><th>Weeks</th><th>Planned Hours</th><th>% Complete</th></tr></thead><tbody>${roadmapRows}<tr><th>Total</th><td></td><td></td><th>26</th><th>174</th><th>${Math.round(allProgress())}%</th></tr></tbody></table></div>
+    <div class="callout">Note: Planned hours are estimates for a working professional (~1-1.5 hrs/day on weekdays). Regulatory content reflects the US framework as of Dec 2026 - always confirm current rules on the relevant state DOI / NAIC website.</div>
+    <div class="actions"><button class="btn" onclick="showWeek(0)">Start Week 1 ❯</button><button class="btn gray" onclick="showPage('roadmap')">Open full roadmap</button></div>`);
+}
+function statusOf(i) { return saved.weeks[i]?.status||weeks[i].status; }
+function completedCount(mi) { return monthWeekIndexes(mi).filter(i=>statusOf(i)==="Completed").length; }
+function progressPct(mi) { const indexes=monthWeekIndexes(mi); return indexes.length?Math.round(completedCount(mi)/indexes.length*100):0; }
+function allProgress() { return weeks.length?weeks.filter((_,i)=>statusOf(i)==="Completed").length/weeks.length*100:0; }
+function renderRoadmap() {
+  const monthBlocks=months.map((m,mi)=>{
+    const cards=monthWeekIndexes(mi).map(i=>{
+      const w=weeks[i];
+      return `<details class="week-card" id="roadmap-week-${i}"><summary><span class="week-badge">Week ${i+1}</span><span class="week-summary-title">${esc(w.topic)}</span><span class="week-summary-hours">${w.hours} hrs · ${esc(statusOf(i))}</span></summary>
+      <div class="week-body"><div class="lesson-grid">
+      ${field("Key Concepts to Learn",w.concepts,true)}${field("Learning Objectives",w.objectives)}${field("Why it matters on the project",w.relevance)}${field("Hands-on Activities",w.activity)}${field("Recommended Resources",w.resources)}${field("Deliverable / Assessment",w.deliverable)}${field("Key Roles",w.roles)}
+      </div><div class="actions"><button class="btn" onclick="showWeek(${i})">Open this lesson ❯</button></div></div></details>`;
+    }).join("");
+    return `<section><h2>Month ${mi+1}: ${esc(m.name)}</h2><p>${esc(m.outcome)}</p>${cards}</section>`;
+  }).join("");
+  shell("Week-by-Week Learning Roadmap","Fill in the yellow columns (Status, Start Date, Completed On, Notes) as you progress. \"Key Roles\" shows who should go deepest on each week - every role completes every week.",`<div class="toolbar"><input id="roadmapSearch" type="search" placeholder="Search topics, concepts, activities..." aria-label="Search roadmap"><button class="btn gray" id="expandWeeks">Expand all weeks</button></div><div id="roadmapList">${monthBlocks}</div><div class="table-wrap"><table><tbody><tr><th>Total</th><td></td><td></td><td></td><td></td><td></td><td>174 planned hours</td></tr></tbody></table></div><div class="callout yellow">Yellow fields are for your progress tracking. Your entries are saved locally in this browser and are not written back to the Excel workbook.</div>`);
+  document.getElementById("roadmapSearch").addEventListener("input",e=>{
+    const q=e.target.value.trim().toLowerCase();
+    page.querySelectorAll(".week-card").forEach(card=>{card.hidden=!!q&&!card.textContent.toLowerCase().includes(q);});
+  });
+  document.getElementById("expandWeeks").addEventListener("click",e=>{
+    const cards=[...page.querySelectorAll(".week-card")],open=cards.some(c=>!c.open);
+    cards.forEach(c=>c.open=open); e.currentTarget.textContent=open?"Collapse all weeks":"Expand all weeks";
+  });
+}
+function renderProgress() {
+  const rows=months.map((m,mi)=>{
+    const indexes=monthWeekIndexes(mi);
+    const done=indexes.filter(i=>statusOf(i)==="Completed").length;
+    const active=indexes.filter(i=>statusOf(i)==="In Progress").length;
+    const hours=indexes.filter(i=>statusOf(i)==="Completed").reduce((n,i)=>n+weeks[i].hours,0);
+    return `<tr><td>Month ${mi+1}</td><td>${esc(m.name)}</td><td>${m.weeks}</td><td>${done}</td><td>${active}</td><td>${Math.round(done/m.weeks*100)}%</td><td>${hours}</td></tr>`;
+  }).join("");
+  const done=weeks.filter((_,i)=>statusOf(i)==="Completed").length;
+  const active=weeks.filter((_,i)=>statusOf(i)==="In Progress").length;
+  const hours=weeks.filter((_,i)=>statusOf(i)==="Completed").reduce((n,w)=>n+w.hours,0);
+  const next=weeks.findIndex((_,i)=>statusOf(i)!=="Completed");
+  shell("Progress Tracker","All figures are calculated from the Status column on the Roadmap tab - do not edit.",
+    `<div class="tracker-num">${done} of 26 weeks complete · ${Math.round(allProgress())}%</div><div class="progress-track"><div class="progress-fill" style="width:${allProgress()}%"></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Month</th><th>Theme</th><th>Total Weeks</th><th>Completed</th><th>In Progress</th><th>% Complete</th><th>Hours Completed</th></tr></thead><tbody>${rows}<tr><th>Overall</th><td></td><th>26</th><th>${done}</th><th>${active}</th><th>${Math.round(allProgress())}%</th><th>${hours}</th></tr></tbody></table></div>
+    <h3>Next action:</h3><div class="callout">${next<0?"All roadmap weeks are complete.":`Continue with Week ${next+1} - ${esc(weeks[next].topic)}`}</div>`);
+}
+function renderRoles() {
+  const rows=roles.map(r=>`<tr>${r.map((v,i)=>`<td${i===0?' class="glossary-term"':""}>${esc(v)}</td>`).join("")}</tr>`).join("");
+  shell("Roles & Project Focus","Every role completes the full 26-week roadmap; use this tab to decide where to spend extra time for your project role.",
+    `<div class="table-wrap"><table><thead><tr><th>Role</th><th>What you do on a US insurance IT project</th><th>Weeks to go deepest</th><th>Domain knowledge you need most</th><th>Typical artefacts you own</th><th>Capstone deep-dive (Week 26)</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+function renderRegulators() {
+  const rows=regulators.map(r=>`<tr>${r.map((v,i)=>`<td${i===0?' class="glossary-term"':""}>${esc(v)}</td>`).join("")}</tr>`).join("");
+  shell("US Insurance Regulators, Laws & Standards","US insurance is primarily regulated by the states; federal laws apply to specific areas (privacy, sanctions, health, securities).",
+    `<div class="toolbar"><input id="tableSearch" type="search" placeholder="Search regulators, laws, impact..."></div><div class="table-wrap"><table id="dataTable"><thead><tr><th>#</th><th>Regulator / Law / Standard</th><th>Type</th><th>Lines of Business</th><th>What it governs</th><th>Project / System Impact</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+  bindTableSearch();
+}
+function renderScenarios() {
+  const rows=scenarios.map((r,i)=>{
+    const checked=saved.scenarios[i]===true;
+    return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td class="worked"><label><input class="check" type="checkbox" data-scenario="${i}" ${checked?"checked":""} aria-label="Mark scenario ${esc(r[0])} worked through"> ${checked?"Y":""}</label></td></tr>`;
+  }).join("");
+  const done=scenarios.filter((_,i)=>saved.scenarios[i]).length;
+  shell("Insurance Business Scenarios (practice set for Month 6)","Work through each scenario from your role: BA - user stories & acceptance criteria; Developer/Architect - components, configuration & integrations; QA - test cases; Data - data & reporting impacts; PM - dependencies & risks.",
+    `<div class="tracker-num">Worked through: <span id="scenarioDone">${done}</span> of 30 scenarios</div><div class="progress-track"><div class="progress-fill" id="scenarioFill" style="width:${done/30*100}%"></div></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Area</th><th>Business Scenario (what the solution must do)</th><th>LOB</th><th>Priority</th><th>Key Systems / Components</th><th>Worked Through? (Y/N)</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="callout">Practised: <strong id="scenarioPractised">${done} of 30 scenarios</strong></div>`);
+  page.querySelectorAll("[data-scenario]").forEach(el=>el.addEventListener("change",e=>{
+    const i=Number(e.target.dataset.scenario); saved.scenarios[i]=e.target.checked; save();
+    e.target.parentElement.lastChild.textContent=e.target.checked?" Y":" ";
+    const n=scenarios.filter((_,j)=>saved.scenarios[j]).length;
+    document.getElementById("scenarioDone").textContent=n; document.getElementById("scenarioPractised").textContent=`${n} of 30 scenarios`; document.getElementById("scenarioFill").style.width=`${n/30*100}%`;
+  }));
+}
+function renderGlossary() {
+  const rows=glossary.map(r=>`<tr><td>${esc(r[0])}</td><td class="glossary-term">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+  shell("Insurance & IT Project Glossary - 65 Core Terms","Learn ~2 insurance terms per day during Months 1-3; terms 51-65 cover the insurance IT project vocabulary used in Month 6.",
+    `<div class="toolbar"><input id="tableSearch" type="search" placeholder="Search 65 terms..."></div><div class="table-wrap"><table id="dataTable"><thead><tr><th>#</th><th>Term</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+  bindTableSearch();
+}
+function linkifyResource(text) {
+  const urls={"theinstitutes.org":"https://www.theinstitutes.org","kaplanfinancial.com / examfx.com":"https://www.kaplanfinancial.com","loma.org":"https://www.loma.org","ahip.org":"https://www.ahip.org","education.guidewire.com":"https://education.guidewire.com","duckcreek.com":"https://www.duckcreek.com","istqb.org":"https://www.istqb.org","iiba.org":"https://www.iiba.org","pmi.org / scrum.org":"https://www.pmi.org","scaledagile.com":"https://scaledagile.com","aws.amazon.com / learn.microsoft.com":"https://aws.amazon.com"};
+  const url=urls[text];
+  return url?`<a class="resource-link" href="${url}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`:esc(text);
+}
+function renderResources() {
+  const certRows=certifications.map(r=>`<tr>${r.map((v,i)=>`<td>${i===4?linkifyResource(v):esc(v)}</td>`).join("")}</tr>`).join("");
+  const freeRows=freeResources.map(r=>`<tr>${r.map((v,i)=>`<td>${i===1?linkifyResource(v):esc(v)}</td>`).join("")}</tr>`).join("");
+  shell("Certifications & Learning Resources","Start with a domain credential, then add the role-based credential for your project role. Check each provider's site for current fees and syllabus.",
+    `<div class="table-wrap"><table><thead><tr><th>Certification / Course</th><th>Focus</th><th>Level</th><th>When</th><th>Provider site</th><th>Why / When to take it</th></tr></thead><tbody>${certRows}</tbody></table></div>
+    <h2>Free learning resources</h2><div class="table-wrap"><table><thead><tr><th>Free Resource</th><th>Website</th><th>Use it for</th></tr></thead><tbody>${freeRows}</tbody></table></div>
+    <div class="callout yellow">Check each provider's site for current fees and syllabus.</div>`);
+}
+function bindTableSearch() {
+  document.getElementById("tableSearch").addEventListener("input",e=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#dataTable tbody tr").forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(q));
+  });
+}
+function save() { localStorage.setItem(key,JSON.stringify(saved)); }
+function nextPage() {
+  if(current.type==="week") showWeek(Math.min(current.index+1,weeks.length-1));
+  else if(current.type==="roadmap") showWeek(0);
+  else {
+    const index=navPages.findIndex(p=>p[0]===current.type);
+    showPage(navPages[Math.min(index+1,navPages.length-1)][0]);
+  }
+}
+document.querySelectorAll(".toplinks button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("navSearch").addEventListener("input",renderNav);
+document.getElementById("menuToggle").addEventListener("click",()=>document.body.classList.toggle("menu-open"));
+document.addEventListener("click",e=>{
+  if(document.body.classList.contains("menu-open")&&!e.target.closest(".sidebar")&&!e.target.closest(".mobile-menu")) document.body.classList.remove("menu-open");
+});
+renderNav();
+renderOverview();
+</script>
+</body>
+</html>
